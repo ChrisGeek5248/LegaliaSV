@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Jurídico - Crear Caso (Abogado)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #003366;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    form label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.3rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    form textarea {
+      resize: vertical;
+    }
+    button {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1.5rem;
+    }
+    button:hover {
+      background-color: #00284d;
+    }
+    .info-panel {
+      background-color: #e8edf3;
+      padding: 1rem;
+      border-left: 4px solid #003366;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portal Jurídico - Abogado</h1>
+    <nav>
+      <a href="../menu.html">Inicio</a>
+      <a href="#">Mis Casos</a>
+      <a href="#">Crear Caso</a>
+      <a href="#">Salir</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="info-panel">
+      <p><strong>Rol actual:</strong> Abogado</p>
+      <p>Utilice este formulario para registrar un nuevo caso. La información ingresada será visible para el Coordinador Jurídico.</p>
+    </div>
+
+    <h2>Registro de Nuevo Caso</h2>
+
+    <form>
+      <label for="titulo">Título del Caso</label>
+      <input type="text" id="titulo" placeholder="Ejemplo: Contrato de Servicios - Empresa X" />
+
+      <label for="categoria">Categoría</label>
+      <select id="categoria">
+        <option>Seleccione...</option>
+        <option>Laboral</option>
+        <option>Mercantil</option>
+        <option>Civil</option>
+        <option>Penal</option>
+      </select>
+
+      <label for="descripcion">Descripción / Detalle del Caso</label>
+      <textarea id="descripcion" rows="5" placeholder="Ingrese una descripción detallada del caso"></textarea>
+
+      <label for="documento">Documento Inicial</label>
+      <input type="file" id="documento" />
+
+      <label for="fecha">Fecha de Apertura</label>
+      <input type="date" id="fecha" />
+
+      <label for="estado">Estado Inicial</label>
+      <select id="estado">
+        <option>En trámite</option>
+        <option>Pendiente</option>
+      </select>
+
+      <button type="button">Guardar Caso</button>
+    </form>
+  </main>
+</body>
+</html>

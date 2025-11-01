@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Jurídico - Cadena de Custodia Digital (Abogado)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    main {
+      max-width: 950px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #003366;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    form label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.3rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    button {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1.5rem;
+    }
+    button:hover {
+      background-color: #00284d;
+    }
+    .info-panel {
+      background-color: #e8edf3;
+      padding: 1rem;
+      border-left: 4px solid #003366;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+    }
+    th, td {
+      border: 1px solid #d1d9e6;
+      padding: 0.7rem;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background-color: #003366;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f8f9fc;
+    }
+    .estado-verde {
+      background-color: #d8f3dc !important;
+      color: #1b5e20;
+      font-weight: 600;
+    }
+    .estado-rojo {
+      background-color: #f8d7da !important;
+      color: #721c24;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portal Jurídico - Abogado</h1>
+    <nav>
+      <a href="../menu.html">Inicio</a>
+      <a href="#">Mis Casos</a>
+      <a href="#">Cadena de Custodia</a>
+      <a href="#">Salir</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="info-panel">
+      <p><strong>Rol actual:</strong> Abogado</p>
+      <p>Esta vista muestra la cadena de custodia digital del caso. Aquí se registran todas las acciones sobre los documentos: carga, descarga, modificación o eliminación. Además, se agregan fases intermedias y el cierre final del caso con indicadores de estado.</p>
+    </div>
+
+    <h2>Cadena de Custodia Digital</h2>
+    <p><strong>Caso:</strong> Contrato de Servicios - Empresa X</p>
+    <p><strong>Documento principal:</strong> Contrato_Servicios_X.pdf</p>
+
+    <form>
+      <label for="accion">Registrar nueva acción</label>
+      <select id="accion">
+        <option>Seleccione acción...</option>
+        <option>Subida de documento</option>
+        <option>Descarga de documento</option>
+        <option>Modificación de documento</option>
+        <option>Eliminación</option>
+        <option>Generación de informe de seguimiento</option>
+        <option>Cierre del caso</option>
+      </select>
+
+      <label for="detalle">Detalle de la acción</label>
+      <textarea id="detalle" rows="4" placeholder="Describa la acción realizada o motivo de la operación"></textarea>
+
+      <label for="hash">Hash digital (SHA-256)</label>
+      <input type="text" id="hash" placeholder="Ejemplo: 3b6d8f5e7a8d1c2b9f5a4c1a9f..." />
+
+      <label for="fecha">Fecha y hora de registro</label>
+      <input type="datetime-local" id="fecha" />
+
+      <button type="button">Registrar en Custodia</button>
+    </form>
+
+    <h3>Historial de Custodia</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Acción</th>
+          <th>Usuario</th>
+          <th>Hash</th>
+          <th>Observaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2025-09-12 10:35</td>
+          <td>Subida de documento</td>
+          <td>jhernandez</td>
+          <td>4a9f3e8b7c21e...</td>
+          <td>Contrato inicial cargado al sistema.</td>
+        </tr>
+        <tr>
+          <td>2025-09-14 14:22</td>
+          <td>Descarga de documento</td>
+          <td>coordinador1</td>
+          <td>4a9f3e8b7c21e...</td>
+          <td>Revisión por Coordinador Jurídico.</td>
+        </tr>
+        <tr>
+          <td>2025-09-16 09:45</td>
+          <td>Modificación de documento</td>
+          <td>jhernandez</td>
+          <td>7c4f2a1b9d5e8...</td>
+          <td>Versión actualizada con observaciones legales del cliente.</td>
+        </tr>
+        <tr>
+          <td>2025-09-18 11:10</td>
+          <td>Generación de informe de seguimiento</td>
+          <td>jhernandez</td>
+          <td>7c4f2a1b9d5e8...</td>
+          <td>Se generó un informe con notas internas y observaciones antes del cierre técnico.</td>
+        </tr>
+        <tr class="estado-verde">
+          <td>2025-09-22 16:30</td>
+          <td>Cierre del caso</td>
+          <td>jhernandez</td>
+          <td>9f3d6b2c7a1e5...</td>
+          <td>El caso fue completado y validado por el Coordinador Jurídico. Estado final: Cerrado y archivado.</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

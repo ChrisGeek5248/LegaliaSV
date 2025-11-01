@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Jurídico - Seguimiento de Caso (Abogado)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    main {
+      max-width: 950px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #003366;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    form label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.3rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    form textarea {
+      resize: vertical;
+    }
+    button {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1.5rem;
+    }
+    button:hover {
+      background-color: #00284d;
+    }
+    .info-panel {
+      background-color: #e8edf3;
+      padding: 1rem;
+      border-left: 4px solid #003366;
+      margin-bottom: 1.5rem;
+    }
+    .status {
+      background-color: #f0f3f9;
+      border: 1px solid #ccd4e0;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+    .timeline {
+      margin-top: 2rem;
+      border-left: 3px solid #003366;
+      padding-left: 1rem;
+    }
+    .timeline-step {
+      margin-bottom: 1.2rem;
+    }
+    .timeline-step h4 {
+      margin: 0;
+      color: #003366;
+      font-size: 1rem;
+    }
+    .timeline-step p {
+      margin: 0.3rem 0 0 0;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portal Jurídico - Abogado</h1>
+    <nav>
+      <a href="../menu.html">Inicio</a>
+      <a href="#">Mis Casos</a>
+      <a href="#">Seguimiento</a>
+      <a href="#">Salir</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="info-panel">
+      <p><strong>Rol actual:</strong> Abogado</p>
+      <p>En esta vista puede actualizar el estado del caso y añadir información adicional o documentos durante la segunda fase del proceso.</p>
+    </div>
+
+    <h2>Seguimiento de Caso</h2>
+
+    <div class="status">
+      <p><strong>Caso:</strong> Contrato de Servicios - Empresa X</p>
+      <p><strong>Estado actual:</strong> En revisión por Coordinador Jurídico</p>
+    </div>
+
+    <form>
+      <label for="nuevoEstado">Actualizar Estado del Caso</label>
+      <select id="nuevoEstado">
+        <option>Seleccione nuevo estado...</option>
+        <option>En corrección</option>
+        <option>En espera de documentación</option>
+        <option>Revisado y Aprobado</option>
+        <option>Enviado a Coordinador</option>
+        <option>Cerrado</option>
+      </select>
+
+      <label for="comentarios">Comentarios / Observaciones</label>
+      <textarea id="comentarios" rows="4" placeholder="Describa las acciones tomadas o el motivo del cambio de estado"></textarea>
+
+      <label for="nuevoDocumento">Agregar documento adicional</label>
+      <input type="file" id="nuevoDocumento" />
+
+      <button type="button">Actualizar Caso</button>
+    </form>
+
+    <div class="timeline">
+      <h3>Bitácora de Estados</h3>
+      <div class="timeline-step">
+        <h4>En trámite</h4>
+        <p>Registrado por Abogado el 12/09/2025</p>
+      </div>
+      <div class="timeline-step">
+        <h4>En revisión por Coordinador</h4>
+        <p>Actualizado el 14/09/2025</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

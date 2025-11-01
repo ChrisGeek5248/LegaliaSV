@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Jurídico - Detalle de Caso (Coordinador Jurídico)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --azul:#003366; --azul-osc:#00284d; --gris-bg:#f4f6f8; --panel:#e8edf3;
+      --borde:#d1d9e6; --verde:#1b5e20; --verde-bg:#d8f3dc; --rojo:#721c24; --rojo-bg:#f8d7da;
+      --amarillo:#856404; --amarillo-bg:#fff3cd; --azul-info:#004085; --azul-info-bg:#cce5ff;
+    }
+    *{box-sizing:border-box}
+    body { margin:0; font-family:'Montserrat',sans-serif; background-color:var(--gris-bg); color:#333; }
+    header { background-color:var(--azul); color:#fff; padding:1rem 2rem; display:flex; align-items:center; justify-content:space-between; }
+    header h1{ margin:0; font-size:1.2rem; }
+    nav a{ color:#fff; margin-left:1rem; text-decoration:none; font-weight:500; }
+    main{ max-width:1100px; margin:2rem auto; background:#fff; padding:2rem; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,.1); }
+    h2{ color:var(--azul); font-size:1.3rem; margin:.2rem 0 1rem; }
+
+    /* Summary */
+    .resumen{ display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:1rem; background:var(--panel); border-left:4px solid var(--azul); padding:1rem; border-radius:6px; }
+    .resumen .item strong{ display:block; font-size:.8rem; color:#555; }
+    .chip{ display:inline-block; padding:.25rem .6rem; border-radius:999px; font-weight:600; font-size:.85rem; }
+    .chip.tramite{ background:var(--azul-info-bg); color:var(--azul-info); }
+    .chip.revision{ background:var(--amarillo-bg); color:var(--amarillo); }
+    .chip.cerrado{ background:var(--verde-bg); color:var(--verde); }
+    .chip.cancelado{ background:var(--rojo-bg); color:var(--rojo); }
+
+    /* Actions */
+    .acciones{ margin-top:1.5rem; display:grid; grid-template-columns:1.2fr .8fr; gap:1.5rem; }
+    .card{ border:1px solid var(--borde); border-radius:8px; padding:1rem; }
+    .card h3{ margin:.2rem 0 1rem; color:var(--azul); font-size:1.05rem; }
+    label{ display:block; margin:.6rem 0 .2rem; font-weight:600; }
+    select,input,textarea{ width:100%; padding:.6rem; border:1px solid #ccc; border-radius:6px; font-family:'Montserrat',sans-serif; }
+    textarea{ resize:vertical; }
+    .fila{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+    .botones{ display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem; }
+    .btn{ background:var(--azul); color:#fff; border:none; border-radius:6px; padding:.7rem 1rem; font-weight:600; cursor:pointer; }
+    .btn:hover{ background:var(--azul-osc); }
+    .btn-rojo{ background:#b02a37; }
+    .btn-rojo:hover{ background:#8f1f2a; }
+    .btn-borde{ background:#fff; color:var(--azul); border:1px solid var(--azul); }
+
+    /* History */
+    table{ width:100%; border-collapse:collapse; margin-top:1rem; }
+    th,td{ border:1px solid var(--borde); padding:.7rem; text-align:left; font-size:.9rem; }
+    th{ background:var(--azul); color:#fff; }
+    tbody tr:nth-child(even){ background:#f8f9fc; }
+    .t-est-cerrado{ background:var(--verde-bg); font-weight:600; color:var(--verde); }
+    .t-est-cancelado{ background:var(--rojo-bg); font-weight:600; color:var(--rojo); }
+
+    /* Aside actions */
+    .acciones-secundarias .hint{ background:#f1f5f9; border-left:4px solid var(--azul); padding:.75rem; border-radius:6px; font-size:.9rem; color:#475569; }
+
+    /* Non-functional modal placeholders */
+    .nota{ font-size:.85rem; color:#6b7280; margin-top:.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portal Jurídico - Coordinador Jurídico</h1>
+    <nav>
+      <a href="../menu.html">Inicio</a>
+      <a href="#">Casos</a>
+      <a href="#">Bitácoras</a>
+      <a href="#">Salir</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Detalle de Caso</h2>
+    <section class="resumen" aria-label="Resumen del caso">
+      <div class="item">
+        <strong>Caso</strong>
+        Contrato de Servicios - Empresa X
+      </div>
+      <div class="item">
+        <strong>Estado actual</strong>
+        <span class="chip revision">En revisión</span>
+      </div>
+      <div class="item">
+        <strong>Abogado asignado</strong>
+        jhernandez
+      </div>
+      <div class="item">
+        <strong>Fecha de inicio</strong>
+        2025-09-12
+      </div>
+      <div class="item">
+        <strong>Última actualización</strong>
+        2025-09-18 11:10
+      </div>
+      <div class="item">
+        <strong>ID Caso</strong>
+        001
+      </div>
+    </section>
+
+    <section class="acciones">
+      <div class="card">
+        <h3>Acciones del Coordinador</h3>
+        <label for="estado">Cambiar estado del caso</label>
+        <select id="estado">
+          <option value="revision">En revisión</option>
+          <option value="tramite">En trámite</option>
+          <option value="aprobado">Aprobado</option>
+          <option value="cerrado">Cerrado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+
+        <div class="fila">
+          <div>
+            <label for="reasignar">Reasignar abogado</label>
+            <select id="reasignar">
+              <option value="">Seleccionar...</option>
+              <option value="jhernandez">jhernandez</option>
+              <option value="mmartinez">mmartinez</option>
+              <option value="rperez">rperez</option>
+              <option value="lrodriguez">lrodriguez</option>
+            </select>
+          </div>
+          <div>
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad">
+              <option>Normal</option>
+              <option>Alta</option>
+              <option>Baja</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="comentario">Comentario / Nota interna</label>
+        <textarea id="comentario" rows="4" placeholder="Instrucciones, motivos del cambio o hallazgos de revisión"></textarea>
+
+        <div class="botones">
+          <button class="btn" type="button">Aplicar cambios</button>
+          <button class="btn-borde" type="button">Devolver al abogado</button>
+          <button class="btn-rojo" type="button">Eliminar caso</button>
+        </div>
+        <p class="nota">Nota: Los cambios quedarán registrados en la bitácora y en la cadena de custodia.</p>
+      </div>
+
+      <div class="card acciones-secundarias">
+        <h3>Accesos rápidos</h3>
+        <div class="botones">
+          <button class="btn" type="button">Ver bitácora completa</button>
+          <button class="btn" type="button">Ver documentos</button>
+          <button class="btn" type="button">Exportar reporte PDF</button>
+        </div>
+        <div class="hint" style="margin-top:1rem;">
+          <strong>Guía:</strong> use "Aplicar cambios" para actualizar estado o reasignar. "Devolver al abogado" registra una observación y mueve el caso a <em>En trámite</em>.
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:2rem;" aria-label="Historial de custodia y bitácora">
+      <h3>Historial / Cadena de Custodia</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Evento</th>
+            <th>Usuario</th>
+            <th>Hash</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2025-09-12 10:35</td>
+            <td>Subida de documento</td>
+            <td>jhernandez</td>
+            <td>4a9f3e8b7c21e...</td>
+            <td>Contrato inicial cargado al sistema.</td>
+          </tr>
+          <tr>
+            <td>2025-09-14 14:22</td>
+            <td>Descarga para revisión</td>
+            <td>coordinador1</td>
+            <td>4a9f3e8b7c21e...</td>
+            <td>Revisión por Coordinador Jurídico.</td>
+          </tr>
+          <tr>
+            <td>2025-09-16 09:45</td>
+            <td>Modificación de documento</td>
+            <td>jhernandez</td>
+            <td>7c4f2a1b9d5e8...</td>
+            <td>Versión actualizada según observaciones.</td>
+          </tr>
+          <tr>
+            <td>2025-09-18 11:10</td>
+            <td>Informe de seguimiento</td>
+            <td>jhernandez</td>
+            <td>7c4f2a1b9d5e8...</td>
+            <td>Notas internas previas a validación.</td>
+          </tr>
+          <tr class="t-est-cerrado">
+            <td>2025-09-22 16:30</td>
+            <td>Cierre validado</td>
+            <td>coordinador1</td>
+            <td>9f3d6b2c7a1e5...</td>
+            <td>Estado final: Cerrado y archivado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

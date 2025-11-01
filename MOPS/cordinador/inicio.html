@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Jurídico - Casos Asignados (Coordinador Jurídico)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #003366;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+    }
+    th, td {
+      border: 1px solid #d1d9e6;
+      padding: 0.7rem;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background-color: #003366;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f8f9fc;
+    }
+    .estado {
+      font-weight: 600;
+      border-radius: 4px;
+      padding: 0.3rem 0.6rem;
+      display: inline-block;
+    }
+    .en-tramite { background-color: #cce5ff; color: #004085; }
+    .en-revision { background-color: #fff3cd; color: #856404; }
+    .cerrado { background-color: #d8f3dc; color: #1b5e20; }
+    .cancelado { background-color: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portal Jurídico - Coordinador Jurídico</h1>
+    <nav>
+      <a href="../menu.html">Inicio</a>
+      <a href="#">Casos Asignados</a>
+      <a href="#">Bitácoras</a>
+      <a href="#">Salir</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Listado de Casos Asignados</h2>
+    <p>Esta vista permite al Coordinador Jurídico revisar todos los casos, sus fases actuales y fechas de inicio.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID Caso</th>
+          <th>Título</th>
+          <th>Abogado Asignado</th>
+          <th>Estado Actual</th>
+          <th>Fecha de Inicio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>001</td>
+          <td>Contrato de Servicios - Empresa X</td>
+          <td>jhernandez</td>
+          <td><span class="estado cerrado">Cerrado</span></td>
+          <td>2025-09-12</td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>Demanda Civil - Cliente Y</td>
+          <td>mmartinez</td>
+          <td><span class="estado en-revision">En revisión</span></td>
+          <td>2025-10-02</td>
+        </tr>
+        <tr>
+          <td>003</td>
+          <td>Acuerdo Laboral - Empleado Z</td>
+          <td>rperez</td>
+          <td><span class="estado en-tramite">En trámite</span></td>
+          <td>2025-10-15</td>
+        </tr>
+        <tr>
+          <td>004</td>
+          <td>Revisión de Contrato - Proveedor W</td>
+          <td>lrodriguez</td>
+          <td><span class="estado cancelado">Cancelado</span></td>
+          <td>2025-09-30</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

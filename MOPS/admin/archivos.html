@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Jurídico - Repositorio de Archivos (Administrador)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {margin:0;font-family:'Montserrat',sans-serif;background-color:#f4f6f8;color:#333;}
+    header {background-color:#003366;color:white;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;}
+    header h1{margin:0;font-size:1.2rem;}
+    nav a{color:white;margin-left:1rem;text-decoration:none;font-weight:500;}
+    main {max-width:1200px;margin:2rem auto;background:white;padding:2rem;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    h2 {color:#003366;font-size:1.4rem;margin-bottom:1rem;}
+    
+    .filters {display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:1.5rem;}
+    .filters label {font-weight:600;font-size:0.9rem;display:block;margin-bottom:0.3rem;}
+    .filters select, .filters input {padding:0.5rem;border:1px solid #ccc;border-radius:5px;font-family:'Montserrat',sans-serif;font-size:0.9rem;}
+    .filters button {background-color:#003366;color:white;border:none;padding:0.6rem 1rem;border-radius:5px;font-weight:600;cursor:pointer;}
+    .filters button:hover {background-color:#00284d;}
+    
+    .actions {text-align:right;margin-bottom:1rem;}
+    .actions button {margin-left:0.5rem;background-color:#003366;color:white;border:none;padding:0.6rem 1rem;border-radius:5px;font-weight:600;cursor:pointer;}
+    .actions button:hover {background-color:#00284d;}
+    
+    table {width:100%;border-collapse:collapse;}
+    th,td {border:1px solid #d1d9e6;padding:0.7rem;text-align:left;font-size:0.9rem;}
+    th {background-color:#003366;color:white;}
+    tr:nth-child(even) {background-color:#f8f9fc;}
+    .btn-action {background:none;border:none;color:#003366;cursor:pointer;font-weight:600;}
+    .btn-action:hover {text-decoration:underline;}
+    
+    /* Modal */
+    .modal {display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;}
+    .modal-content {background:white;padding:2rem;border-radius:10px;max-width:450px;width:90%;box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+    .modal-content h3 {color:#003366;margin-top:0;}
+    .modal-content label {display:block;margin-top:1rem;font-weight:600;}
+    .modal-content input {width:100%;padding:0.6rem;margin-top:0.3rem;border:1px solid #ccc;border-radius:5px;}
+    .modal-content .buttons {text-align:right;margin-top:1.5rem;}
+    .modal-content .buttons button {margin-left:0.5rem;}
+  </style>
+  <script>
+    function openModal(type, filename){
+      const modal = document.getElementById('modal');
+      const title = document.getElementById('modalTitle');
+      const fileLabel = document.getElementById('fileLabel');
+      const replaceSection = document.getElementById('replaceSection');
+      modal.style.display = 'flex';
+      
+      if(type === 'delete'){
+        title.innerText = 'Eliminar Archivo';
+        fileLabel.innerText = `¿Seguro que desea eliminar el archivo “${filename}”?`;
+        replaceSection.style.display = 'none';
+      } else {
+        title.innerText = 'Reemplazar Archivo';
+        fileLabel.innerText = `Seleccione un nuevo archivo para reemplazar “${filename}”`;
+        replaceSection.style.display = 'block';
+      }
+    }
+    function closeModal(){
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Portal Jurídico - Administrador</h1>
+    <nav>
+      <a href="../menu.html">Inicio</a>
+      <a href="#">Usuarios</a>
+      <a href="#">Casos</a>
+      <a href="#">Repositorio</a>
+      <a href="#">Salir</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Repositorio de Archivos</h2>
+    <p>Desde esta vista el administrador puede visualizar, eliminar o reemplazar los archivos cargados en el sistema.</p>
+
+    <div class="filters">
+      <div>
+        <label for="tipo">Tipo de archivo</label>
+        <select id="tipo">
+          <option>Todos</option>
+          <option>PDF</option>
+          <option>Word</option>
+          <option>Imagen</option>
+          <option>Excel</option>
+        </select>
+      </div>
+      <div>
+        <label for="usuario">Subido por</label>
+        <input type="text" id="usuario" placeholder="Buscar usuario...">
+      </div>
+      <div>
+        <button>Filtrar</button>
+      </div>
+      <div style="margin-left:auto;">
+        <button>Subir nuevo archivo</button>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre del Archivo</th>
+          <th>Tipo</th>
+          <th>Tamaño</th>
+          <th>Última Modificación</th>
+          <th>Subido por</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Contrato_Servicios_X.pdf</td><td>PDF</td><td>1.2 MB</td><td>2025-10-10</td><td>jhernandez</td>
+          <td><button class="btn-action">Ver</button> | <button class="btn-action" onclick="openModal('replace','Contrato_Servicios_X.pdf')">Reemplazar</button> | <button class="btn-action" onclick="openModal('delete','Contrato_Servicios_X.pdf')">Eliminar</button></td></tr>
+        <tr><td>Informe_Caso_Y.docx</td><td>Word</td><td>2.3 MB</td><td>2025-10-09</td><td>mmartinez</td>
+          <td><button class="btn-action">Ver</button> | <button class="btn-action" onclick="openModal('replace','Informe_Caso_Y.docx')">Reemplazar</button> | <button class="btn-action" onclick="openModal('delete','Informe_Caso_Y.docx')">Eliminar</button></td></tr>
+        <tr><td>Foto_Evidencia_01.jpg</td><td>Imagen</td><td>850 KB</td><td>2025-10-08</td><td>rperez</td>
+          <td><button class="btn-action">Ver</button> | <button class="btn-action" onclick="openModal('replace','Foto_Evidencia_01.jpg')">Reemplazar</button> | <button class="btn-action" onclick="openModal('delete','Foto_Evidencia_01.jpg')">Eliminar</button></td></tr>
+        <tr><td>Balance_Legal_Sept.xlsx</td><td>Excel</td><td>900 KB</td><td>2025-10-05</td><td>lrodriguez</td>
+          <td><button class="btn-action">Ver</button> | <button class="btn-action" onclick="openModal('replace','Balance_Legal_Sept.xlsx')">Reemplazar</button> | <button class="btn-action" onclick="openModal('delete','Balance_Legal_Sept.xlsx')">Eliminar</button></td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h3 id="modalTitle">Confirmación</h3>
+      <p id="fileLabel">...</p>
+      <div id="replaceSection" style="display:none;">
+        <label for="file">Seleccionar nuevo archivo</label>
+        <input type="file" id="file" />
+      </div>
+      <div class="buttons">
+        <button onclick="closeModal()">Cancelar</button>
+        <button onclick="closeModal()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

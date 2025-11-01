@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Jurídico - Administración de Usuarios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {margin:0;font-family:'Montserrat',sans-serif;background-color:#f4f6f8;color:#333;}
+    header {background-color:#003366;color:white;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;}
+    header h1{margin:0;font-size:1.2rem;}
+    nav a{color:white;margin-left:1rem;text-decoration:none;font-weight:500;}
+    main {max-width:1100px;margin:2rem auto;background:white;padding:2rem;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    h2 {color:#003366;font-size:1.4rem;margin-bottom:1rem;}
+
+    .actions {text-align:right;margin-bottom:1rem;}
+    .actions button {margin-left:0.5rem;background-color:#003366;color:white;border:none;padding:0.6rem 1rem;border-radius:5px;font-weight:600;cursor:pointer;}
+    .actions button:hover {background-color:#00284d;}
+
+    table {width:100%;border-collapse:collapse;}
+    th,td {border:1px solid #d1d9e6;padding:0.7rem;text-align:left;font-size:0.9rem;}
+    th {background-color:#003366;color:white;}
+    tr:nth-child(even) {background-color:#f8f9fc;}
+    .estado {font-weight:600;border-radius:4px;padding:0.3rem 0.6rem;display:inline-block;}
+    .activo {background-color:#d8f3dc;color:#1b5e20;}
+    .inactivo {background-color:#f8d7da;color:#721c24;}
+
+    /* Modal */
+    .modal {display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;}
+    .modal-content {background:white;padding:2rem;border-radius:10px;max-width:500px;width:90%;box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+    .modal-content h3 {color:#003366;margin-top:0;}
+    .modal-content label {display:block;margin-top:1rem;font-weight:600;}
+    .modal-content input, .modal-content select {width:100%;padding:0.6rem;margin-top:0.3rem;border:1px solid #ccc;border-radius:5px;}
+    .modal-content .buttons {text-align:right;margin-top:1.5rem;}
+    .modal-content .buttons button {margin-left:0.5rem;}
+  </style>
+  <script>
+    function openModal(nombre, usuario, rol, estado) {
+      document.getElementById('modal').style.display = 'flex';
+      document.getElementById('nombre').value = nombre;
+      document.getElementById('usuario').value = usuario;
+      document.getElementById('rol').value = rol;
+      document.getElementById('estado').value = estado;
+    }
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Portal Jurídico - Administrador</h1>
+    <nav>
+      <a href="../menu.html">Inicio</a>
+      <a href="#">Usuarios</a>
+      <a href="#">Casos</a>
+      <a href="#">Auditoría</a>
+      <a href="#">Salir</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Gestión de Usuarios</h2>
+    <p>Desde esta vista, el administrador puede agregar, editar o desactivar usuarios del sistema.</p>
+
+    <div class="actions">
+      <button onclick="openModal('','','','Activo')">Agregar Usuario</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Usuario</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Juan Hernández</td>
+          <td>jhernandez</td>
+          <td>Abogado</td>
+          <td><span class="estado activo">Activo</span></td>
+          <td><button onclick="openModal('Juan Hernández','jhernandez','Abogado','Activo')">Editar</button></td>
+        </tr>
+        <tr>
+          <td>María Martínez</td>
+          <td>mmartinez</td>
+          <td>Coordinador</td>
+          <td><span class="estado inactivo">Inactivo</span></td>
+          <td><button onclick="openModal('María Martínez','mmartinez','Coordinador','Inactivo')">Editar</button></td>
+        </tr>
+        <tr>
+          <td>Roberto Pérez</td>
+          <td>rperez</td>
+          <td>Abogado</td>
+          <td><span class="estado activo">Activo</span></td>
+          <td><button onclick="openModal('Roberto Pérez','rperez','Abogado','Activo')">Editar</button></td>
+        </tr>
+        <tr>
+          <td>Laura Rodríguez</td>
+          <td>lrodriguez</td>
+          <td>Administrador</td>
+          <td><span class="estado activo">Activo</span></td>
+          <td><button onclick="openModal('Laura Rodríguez','lrodriguez','Administrador','Activo')">Editar</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h3>Editar Usuario</h3>
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" />
+
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" />
+
+      <label for="rol">Rol</label>
+      <select id="rol">
+        <option>Abogado</option>
+        <option>Coordinador</option>
+        <option>Administrador</option>
+      </select>
+
+      <label for="estado">Estado</label>
+      <select id="estado">
+        <option>Activo</option>
+        <option>Inactivo</option>
+      </select>
+
+      <div class="buttons">
+        <button onclick="closeModal()">Cancelar</button>
+        <button onclick="closeModal()">Guardar</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
